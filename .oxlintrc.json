@@ -1,0 +1,12 @@
+{
+  "plugins": null,
+  "categories": {},
+  "rules": {},
+  "settings": {
+  },
+  "env": {
+    "builtin": true
+  },
+  "globals": {},
+  "ignorePatterns": []
+}

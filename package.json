@@ -1,0 +1,43 @@
+{
+  "name": "javi-component-library",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/javi-component-library.umd.js",
+  "module": "./dist/javi-component-library.es.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/javi-component-library.es.js",
+      "require": "./dist/javi-component-library.umd.js"
+    },
+    "./styles": "./dist/style.css"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc && vite build",
+    "preview": "vite preview",
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix"
+  },
+  "dependencies": {
+    "vue": "^3.x"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.2.1",
+    "@types/node": "^24.10.1",
+    "@vitejs/plugin-vue": "^6.0.2",
+    "@vue/tsconfig": "^0.8.1",
+    "oxfmt": "^0.36.0",
+    "oxlint": "^1.51.0",
+    "tailwindcss": "^4.2.1",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.1",
+    "vue-tsc": "^3.2.5"
+  },
+  "peerDependencies": {
+    "vue": "^3.x"
+  }
+}

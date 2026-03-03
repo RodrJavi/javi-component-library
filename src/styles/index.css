@@ -1,0 +1,14 @@
+@import url("https://fonts.googleapis.com/css2?family=Funnel+Sans:ital,wght@0,300..800;1,300..800&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Funnel Sans", sans-serif;
+  --color-primary: #881515ff;
+  --color-primary-hover: #b01e1eff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-primary: #881515ff;
+  }
+}
