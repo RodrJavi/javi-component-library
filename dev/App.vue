@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import JButton from "../src/components/JButton/JButton.vue";
 import JDropdown from "../src/components/JDropdown/JDropdown.vue";
+import { ref } from "vue";
 
 const dropdownItems = [
   { label: "Option 1", value: "option1" },
@@ -10,7 +11,7 @@ const dropdownItems = [
 </script>
 
 <template>
-  <div class="w-full">
+  <div class="flex flex-col w-full gap-10">
     <!-- JButton container -->
     <div class="flex flex-col w-fit items-center border-2 rounded-md p-3 gap-2">
       <h1 class="text-xl">Buttons</h1>
@@ -26,6 +27,7 @@ const dropdownItems = [
       <JButton variant="soft">Hello!</JButton>
       <JButton variant="bare">Hello!</JButton>
     </div>
+
     <!-- JDropdown container -->
     <JDropdown :items="dropdownItems" />
   </div>
