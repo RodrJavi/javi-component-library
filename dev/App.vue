@@ -1,12 +1,32 @@
 <script setup lang="ts">
-import JButton from "../src/components/Button/JButton.vue";
+import JButton from "../src/components/JButton/JButton.vue";
+import JDropdown from "../src/components/JDropdown/JDropdown.vue";
+
+const dropdownItems = [
+  { label: "Option 1", value: "option1" },
+  { label: "Option 2", value: "option2" },
+  { label: "Option 3", value: "option3" },
+];
 </script>
 
 <template>
-  <div class="flex flex-col gap-2">
-    <JButton variant="outline">Hello!</JButton>
-    <JButton variant="solid">Hello!</JButton>
-    <JButton variant="soft">Hello!</JButton>
-    <JButton variant="bare">Hello!</JButton>
+  <div class="w-full">
+    <!-- JButton container -->
+    <div class="flex flex-col w-fit items-center border-2 rounded-md p-3 gap-2">
+      <h1 class="text-xl">Buttons</h1>
+      <JButton variant="outline" icon="material-symbols:waving-hand-outline"
+        >Hello!
+      </JButton>
+      <JButton
+        variant="solid"
+        icon="material-symbols:waving-hand-outline"
+        trailing
+        >Hello!</JButton
+      >
+      <JButton variant="soft">Hello!</JButton>
+      <JButton variant="bare">Hello!</JButton>
+    </div>
+    <!-- JDropdown container -->
+    <JDropdown :items="dropdownItems" />
   </div>
 </template>
