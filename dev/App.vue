@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import JButton from "../src/components/JButton/JButton.vue";
 import JDropdown from "../src/components/JDropdown/JDropdown.vue";
+import JCheckbox from "../src/components/JCheckbox/JCheckbox.vue";
 import { ref } from "vue";
 
 const dropdownItems = [
@@ -29,6 +30,15 @@ const dropdownItems = [
     </div>
 
     <!-- JDropdown container -->
-    <JDropdown :items="dropdownItems" />
+    <div class="p-5 border-2 rounded-md w-80">
+      <h1 class="text-xl">Dropdowns</h1>
+      <JDropdown :items="dropdownItems" />
+    </div>
+
+    <!-- JCheckbox container -->
+    <div class="flex flex-col w-fit items-center border-2 rounded-md p-3 gap-2">
+      <h1 class="text-xl">Checkboxes</h1>
+      <JCheckbox />
+    </div>
   </div>
 </template>

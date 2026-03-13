@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { Icon } from "@iconify/vue";
 import type { JDropDownItem } from "./JDropdown.types";
-import { ref } from "vue";
+import { ref, onMounted, onBeforeUnmount, ref as vueRef } from "vue";
 
 const props = withDefaults(
   defineProps<{
@@ -27,10 +27,29 @@ const currentValue = ref<JDropDownItem | null>(
     ? props.items.find((item) => item.value === props.modelValue) || null
     : null,
 );
+
+const dropdownRef = vueRef<HTMLElement | null>(null);
+
+function handleClickOutside(event: MouseEvent) {
+  if (
+    isDropdownOpen.value &&
+    dropdownRef.value &&
+    !dropdownRef.value.contains(event.target as Node)
+  ) {
+    isDropdownOpen.value = false;
+  }
+}
+
+onMounted(() => {
+  document.addEventListener("mousedown", handleClickOutside);
+});
+onBeforeUnmount(() => {
+  document.removeEventListener("mousedown", handleClickOutside);
+});
 </script>
 
 <template>
-  <div class="w-full" @blur="isDropdownOpen = false">
+  <div class="w-full relative" ref="dropdownRef">
     <button
       type="button"
       class="w-full border-2 rounded-sm p-1 flex justify-between items-center hover:bg-primary/10 transition-colors"
